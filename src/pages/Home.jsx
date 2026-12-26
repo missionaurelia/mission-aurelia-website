@@ -5,7 +5,7 @@ import { useEffect } from 'react';
 import CharacterSpotlight from '../components/CharacterSpotlight';
 import ComingSoonPopup from '../components/ComingSoonPopup';
 import LiteYouTube from '../components/LiteYouTube';
-import { homeHero } from '../data/watchData';
+import { christmasSpecial, homeHero } from '../data/watchData';
 
 export default function Home() {
   const [, setLocation] = useLocation();
@@ -118,6 +118,25 @@ export default function Home() {
             <div className="w-1 h-3 bg-[var(--color-primary)] rounded-full" />
           </div>
         </motion.div>
+      </section>
+
+      {/* Seasonal feature - the same film also lives in Watch > Specials. */}
+      <section id="christmas-special" className="section-padding bg-gradient-to-b from-[var(--color-primary)]/10 to-transparent">
+        <div className="container">
+          <div className="max-w-3xl mx-auto text-center">
+            <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-[var(--color-secondary)]">
+              {christmasSpecial.label}
+            </p>
+            <h2 className="text-gradient-orange mb-6">{christmasSpecial.title}</h2>
+            <LiteYouTube videoId={christmasSpecial.videoId} title={christmasSpecial.title} />
+            <p className="mt-4 text-lg text-[var(--color-text)]/80">{christmasSpecial.copy}</p>
+            <Link href="/watch">
+              <a className="mt-3 inline-block text-[var(--color-primary)] hover:underline">
+                More on the Watch page →
+              </a>
+            </Link>
+          </div>
+        </div>
       </section>
 
       {/* Quick Intro Section */}
