@@ -40,8 +40,15 @@ const isPreviewMode = urlParams.get('preview') === 'true';
 function App() {
   const [location] = useLocation();
   
-  // Scroll to top on route change
+  // Let a direct link from the game open the matching film after React mounts.
   useEffect(() => {
+    if (location === '/watch' && window.location.hash) {
+      const film = document.getElementById(window.location.hash.slice(1));
+      if (film) {
+        film.scrollIntoView({ block: 'center', behavior: 'instant' });
+        return;
+      }
+    }
     window.scrollTo(0, 0);
   }, [location]);
 

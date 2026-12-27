@@ -122,7 +122,7 @@ export default function Watch() {
                 }
               >
                 {visibleSpecials.map((sp) => (
-                  <motion.div key={sp.id} {...fadeUp}>
+                  <motion.div key={sp.id} id={sp.id} {...fadeUp}>
                     <LiteYouTube
                       videoId={sp.videoId}
                       title={`${sp.title} (${sp.year})`}

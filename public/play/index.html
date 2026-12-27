@@ -27,9 +27,9 @@ body{display:grid;place-items:center;overflow:hidden;background:#040913;color:va
 #scene{outline:0;cursor:crosshair}
 #world,#event,#hud,#dialog,#modal{pointer-events:none}
 #world{z-index:2}#event{z-index:3}#hud{z-index:4}#dialog{z-index:5}#modal{z-index:6}
-button,.surface,#compare,.shade{pointer-events:auto}
+button,.film-link,.surface,#compare,.shade{pointer-events:auto}
 button{color:inherit;font:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation;display:flex;align-items:center;justify-content:center;position:relative;gap:.62cqw;transition:color .12s,background-color .12s,box-shadow .12s}
-button:focus-visible{outline:.2cqw solid var(--sun);outline-offset:.25cqw}
+button:focus-visible,.film-link:focus-visible{outline:.2cqw solid var(--sun);outline-offset:.25cqw}
 svg{display:block;width:2cqw;height:2cqw;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 h1,h2,p{margin:0}
 #rotate{display:none}
@@ -197,6 +197,8 @@ body:has(#compare) #hud,body:has(#compare) #world{visibility:hidden}
 .thanks p{font-size:1.95cqw}
 .cast{font:500 1.39cqw/1.7 Plex;color:#d4e5e9;padding:1.55cqw 0;border-top:1px solid #ffd78272;border-bottom:1px solid #ffd78272;width:90%}
 .cast b{font:700 1.63cqw Tech;color:var(--text)}
+.film-link{align-self:stretch;display:flex;align-items:center;justify-content:center;gap:.7cqw;text-decoration:none;touch-action:manipulation}
+.film-link svg{fill:currentColor}
 .aftergift{display:flex;align-items:center;gap:.8cqw;font:700 1.56cqw Tech;color:var(--sun);margin:.48cqw 0}
 .cend{display:flex;gap:.84cqw}.cend .action{padding:1cqw;font-size:1.47cqw}
 #hud:has(.endroll) .rack{opacity:.9}
@@ -2742,6 +2744,9 @@ function creditHTML(){
  return '<div class="endroll"><div class="thanks"><div class="greeting">'+t('Frohe Weihnachten|Merry Christmas')+'</div>'+
  '<p>'+t('Ein Geschenk von Mission: Aurelia|A gift from Mission: Aurelia')+'</p>'+
  '<div class="cast">'+t('Geschichte, Welt &amp; Musik:|Story, World &amp; Music:')+' <b>Julia Bremerich</b><br>'+t('Spielentwicklung:|Game Development:')+' <b>Orion - GPT-6.3 Astra</b></div>'+
+ '<a class="action primary film-link" href="/watch#christmas-2026" target="_blank" rel="noopener noreferrer" aria-label="'+
+ t('Weihnachtsspecial ansehen (neuer Tab)|Watch the Christmas Special (opens in a new tab)')+'">'+
+ icon('next')+t('Weihnachtsspecial ansehen|Watch the Christmas Special')+'</a>'+
  '<div class="aftergift">'+icon('star')+t('Freigeschaltet · Sternengold|Unlocked · Stargold')+'</div>'+
  '<div class="cend">'+action('return','back','Titelbild|Title')+action('last','star','Regen|Rain')+action('gold16','paw','Sternengold|Stargold',true)+'</div></div>'+rack()+'</div>'
 }
@@ -2901,11 +2906,15 @@ document.addEventListener('keydown',ev=>{
  const k=ev.key,s=k.toLowerCase(),enter=k==='Enter'||s===' ';
  if(k==='Tab'){
   const group=page?modal:script?dialog:stage;
-  const list=[...group.querySelectorAll('button')].filter(el=>!el.disabled&&el.offsetWidth);
+  const list=[...group.querySelectorAll('button,a[href]')].filter(el=>!el.disabled&&el.offsetWidth);
   if(list.length){ev.preventDefault();let i=list.indexOf(document.activeElement);list[(i+(ev.shiftKey?-1:1)+list.length)%list.length].focus({preventScroll:true})}
   return
  }
- if(enter&&document.activeElement?.tagName==='BUTTON'&&!document.activeElement.closest('[inert]')&&document.activeElement.offsetWidth){if(ev.repeat)ev.preventDefault();return}
+ if(enter&&document.activeElement?.matches('button,a[href]')&&!document.activeElement.closest('[inert]')&&document.activeElement.offsetWidth){
+   if(ev.repeat)ev.preventDefault();
+   else if(k===' '&&document.activeElement.matches('a[href]')){ev.preventDefault();document.activeElement.click()}
+   return
+ }
  if(enter||k.startsWith('Arrow'))ev.preventDefault();
  if(ev.repeat&&!k.startsWith('Arrow'))return;
  if(s==='f')return full();
