@@ -1,6 +1,7 @@
 {
   "rewrites": [
     { "source": "/supplementalone", "destination": "/docs/audiobook-s1-supplemental-one.pdf" },
+    { "source": "/play", "destination": "/play/index.html" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }

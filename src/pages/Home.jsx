@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'wouter';
-import { ArrowRight, Play } from 'lucide-react';
+import { ArrowRight, Gamepad2, Play } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useEffect } from 'react';
 import CharacterSpotlight from '../components/CharacterSpotlight';
@@ -26,7 +26,7 @@ export default function Home() {
   return (
     <div>
       {/* Hero Section */}
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+      <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-12 pb-28">
         {/* Background Image with Overlay */}
         <div className="absolute inset-0">
           {/* Background Image with Blur and Opacity */}
@@ -105,6 +105,24 @@ export default function Home() {
                 </a>
               </Link>
             </div>
+
+            <a
+              href="/play"
+              aria-label="Play A Christmas Sausage"
+              className="group mx-auto mt-10 flex w-fit max-w-full flex-col items-center justify-center gap-3 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-amber-300 sm:flex-row sm:gap-6"
+            >
+              <svg
+                aria-hidden="true"
+                viewBox="150 388 1612 424"
+                className="w-[min(76vw,19rem)] shrink-0"
+              >
+                <image href="/play/christmas-title.webp" width="1912" height="1080" />
+              </svg>
+              <span className="inline-flex min-h-12 items-center gap-2 whitespace-nowrap rounded-lg bg-amber-200 px-6 py-3 font-semibold text-slate-950 transition-colors group-hover:bg-amber-100">
+                <Gamepad2 aria-hidden="true" size={22} />
+                Play now
+              </span>
+            </a>
           </motion.div>
         </div>
 
